@@ -271,6 +271,15 @@ h2 {
 .site-footer { min-height: 100px; border-top: 1px solid var(--line); }
 .site-footer p { margin: 0; color: var(--subtle); font-size: .72rem; }
 .site-footer > a:last-child { font-size: .75rem; }
+.social-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.social-links a {
+  color: var(--muted);
+  font-size: .75rem;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.social-links a:hover { color: var(--accent); }
+.social-links span { color: var(--accent); }
 
 @media (max-width: 860px) {
   .site-header, .site-footer, .section-shell, .section-rule { width: calc(100% - 48px); }
@@ -308,4 +317,6 @@ h2 {
   .contact { padding-top: 58px; }
   .site-footer { min-height: 84px; }
   .site-footer p { display: none; }
+  .social-links { gap: 10px; }
+  .social-links a { font-size: .68rem; }
 }

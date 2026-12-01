@@ -30,12 +30,48 @@ describe('App', () => {
     });
     httpTesting.expectOne('/api/projects').flush([
       {
+        name: 'Paleko Holdings',
+        description: 'Electrical services website.',
+        role: 'Software Developer',
+        technologies: ['React', 'Node.js'],
+        contributions: [
+          'Built and maintained the website frontend',
+          'Built the backend',
+          'Developed and maintained the SEO setup',
+        ],
+        liveUrl: 'https://palekoholdings.co.za',
+      },
+      {
         name: 'CodeTribe Hotel Management System',
-        description: 'Hotel management application.',
-        role: 'Team project',
-        technologies: [],
-        contributions: ['Hotel details experience'],
+        description: 'Hotel booking project with PostgreSQL and PostGIS database architecture.',
+        role: 'Database Administrator',
+        technologies: ['PostgreSQL', 'PostGIS'],
+        contributions: ['Created a normalized 3NF schema and production-ready ERD'],
         liveUrl: 'https://jose-ido.github.io/Mlab_Hotel_Team_Delta/?/hotel-details',
+      },
+      {
+        name: 'ScottyUzi Clothing',
+        description: 'Production React and Vite streetwear e-commerce store.',
+        role: 'E-commerce development',
+        technologies: ['React', 'Vite', 'Cloudflare R2'],
+        contributions: ['Migrated media from Supabase Storage to Cloudflare R2'],
+        liveUrl: 'https://www.scottyuzi.com',
+      },
+      {
+        name: 'Links Vault Web App',
+        description: 'A web app for organizing links.',
+        role: 'Web application',
+        technologies: [],
+        contributions: ['Centralized link-organizing experience'],
+        liveUrl: 'https://links-vault.netlify.app',
+      },
+      {
+        name: 'Lift Media Solutions Portfolio',
+        description: 'Agency website built with React, Vite, Tailwind CSS v4 and React Router.',
+        role: 'Co-Founder & Lead Developer',
+        technologies: ['React', 'Vite', 'Tailwind CSS v4'],
+        contributions: ['Custom scroll-reveal motion using IntersectionObserver'],
+        liveUrl: 'https://lift-media-portfolio.vercel.app',
       },
     ]);
     fixture.detectChanges();
@@ -52,6 +88,23 @@ describe('App', () => {
     expect(element.textContent).toContain('Supabase');
     expect(element.querySelector('.hero-name')?.textContent).toContain('Orinea Tovhakale');
     expect(element.querySelector('.portrait-frame img')?.getAttribute('src')).toBe('assets/portfolio_image.jpg');
+    expect(element.querySelectorAll('.project-card').length).toBe(5);
+    expect(element.textContent).toContain('Developed and maintained the SEO setup');
+    expect(element.textContent).toContain('Migrated media from Supabase Storage to Cloudflare R2');
+    expect(element.textContent).toContain('IntersectionObserver');
+    expect(element.textContent).toContain('PostGIS');
+    const socialLinks = element.querySelector<HTMLElement>('[aria-label="Social media"]')!;
+    for (const [url, label] of [
+      ['https://www.instagram.com/oriinea/', 'Instagram'],
+      ['https://www.tiktok.com/@oriinea', 'TikTok'],
+      ['https://www.linkedin.com/in/orinea-tovhakale-664821301/', 'LinkedIn'],
+    ]) {
+      const link = socialLinks.querySelector<HTMLAnchorElement>(`a[href="${url}"]`);
+      expect(link?.textContent).toContain(label);
+      expect(link?.target).toBe('_blank');
+      expect(link?.rel).toContain('noopener');
+      expect(link?.rel).toContain('noreferrer');
+    }
   });
 
   it('toggles and persists the light theme accessibly', () => {
