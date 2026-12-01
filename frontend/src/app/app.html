@@ -10,9 +10,10 @@
 <main>
   <section class="hero section-shell" id="home">
     <div class="hero-copy">
+      <p class="hero-name">{{ profile()?.name ?? 'Orinea Tovhakale' }}</p>
       <p class="eyebrow">
         <span class="status-dot" aria-hidden="true"></span>
-        {{ profile()?.name ?? 'SOFTWARE DEVELOPMENT' }} · {{ profile()?.title ?? 'DATA SCIENCE' }}
+        {{ profile()?.title ?? 'SOFTWARE DEVELOPMENT · DATA SCIENCE' }}
       </p>
       <h1>Building with purpose.<br /><span>Thinking in data.</span></h1>
 
@@ -42,7 +43,9 @@
     <div class="hero-aside" aria-label="Areas of focus">
       <span class="orbit orbit-one"></span>
       <span class="orbit orbit-two"></span>
-      <div class="monogram" aria-hidden="true">OT</div>
+      <div class="portrait-frame">
+        <img src="assets/portfolio_image.jpg" alt="Orinea Tovhakale smiling in graduation regalia" />
+      </div>
       <div class="focus-card">
         <span class="focus-index">01 / FOCUS</span>
         <p>Software<br />&amp; data</p>
@@ -65,6 +68,18 @@
       @for (paragraph of biographyParagraphs().slice(1); track paragraph) {
         <p>{{ paragraph }}</p>
       }
+      <div class="experience-list" aria-label="Current roles">
+        <article class="experience-card">
+          <span class="eyebrow">DATA SCIENCE</span>
+          <h3>Data Science Intern</h3>
+          <p>First National Bank (FNB)</p>
+        </article>
+        <article class="experience-card">
+          <span class="eyebrow">ENTREPRENEURSHIP</span>
+          <h3>Co-Founder, Co-Owner &amp; Lead Developer</h3>
+          <p>Lift Media Solutions</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -75,7 +90,12 @@
         <p class="eyebrow">A SELECTION OF WHAT I’VE BUILT</p>
         <h2>Work that works<br />in the real world.</h2>
       </div>
-      <p class="work-note">Thoughtful digital experiences, built to solve real problems and create lasting value.</p>
+      <p class="work-note">
+        I use AI tools like Claude and ChatGPT from OpenAI to explore ideas, compare approaches, refine content and work through
+        code thoughtfully. I build with tools and frameworks including React, Node.js and TypeScript, and use backend-as-a-service
+        platforms with PostgreSQL to support the data needs of individual projects. The goal is always practical, polished work
+        shaped by good engineering decisions.
+      </p>
     </div>
 
     <div class="project-list">
@@ -96,7 +116,7 @@
             </ul>
           </div>
           <div class="project-contributions">
-            <span class="eyebrow">MY CONTRIBUTION</span>
+            <span class="eyebrow">PROJECT HIGHLIGHTS</span>
             <ul>
               @for (contribution of project.contributions; track contribution) {
                 <li>{{ contribution }}</li>

@@ -26,12 +26,28 @@ describe('App', () => {
       tagline: 'Building Technology. Understanding Data. Creating Impact.',
       biography: 'First paragraph.\n\nSecond paragraph.',
     });
-    httpTesting.expectOne('/api/projects').flush([]);
+    httpTesting.expectOne('/api/projects').flush([
+      {
+        name: 'CodeTribe Hotel Management System',
+        description: 'Hotel management application.',
+        role: 'Team project',
+        technologies: [],
+        contributions: ['Hotel details experience'],
+        liveUrl: 'https://jose-ido.github.io/Mlab_Hotel_Team_Delta/?/hotel-details',
+      },
+    ]);
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain('Building with purpose.');
-    expect(fixture.nativeElement.textContent).toContain('Orinea Tovhakale');
-    expect(fixture.nativeElement.textContent).toContain('Second paragraph.');
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Building with purpose.');
+    expect(element.textContent).toContain('Orinea Tovhakale');
+    expect(element.textContent).toContain('Second paragraph.');
+    expect(element.textContent).toContain('CodeTribe Hotel Management System');
+    expect(element.textContent).toContain('Data Science Intern');
+    expect(element.textContent).toContain('Co-Founder, Co-Owner & Lead Developer');
+    expect(element.textContent).toContain('Claude and ChatGPT from OpenAI');
+    expect(element.querySelector('.hero-name')?.textContent).toContain('Orinea Tovhakale');
+    expect(element.querySelector('.portrait-frame img')?.getAttribute('src')).toBe('assets/portfolio_image.jpg');
   });
 
   it('submits a valid contact message to the API', () => {

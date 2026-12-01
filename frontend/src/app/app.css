@@ -44,6 +44,13 @@
   text-transform: uppercase;
 }
 .hero .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 29px; text-transform: none; }
+.hero-name {
+  margin: 0 0 13px;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
 .status-dot {
   width: 7px;
   height: 7px;
@@ -111,13 +118,21 @@ h1 span { color: var(--accent); }
 }
 .orbit-one { transform: rotate(38deg) scaleX(.55); }
 .orbit-two { transform: rotate(-38deg) scaleX(.55); }
-.monogram {
-  color: #c9ef7413;
-  font-family: var(--heading);
-  font-size: clamp(8rem, 18vw, 13rem);
-  font-weight: 800;
-  letter-spacing: -.13em;
-  transform: translateX(-8px);
+.portrait-frame {
+  width: min(76%, 290px);
+  height: 350px;
+  overflow: hidden;
+  border: 1px solid #c9ef7460;
+  border-radius: 48% 48% 4px 4px;
+  background: #1b1d18;
+  box-shadow: 0 20px 70px #0006;
+}
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 62%;
 }
 .focus-card {
   width: 180px;
@@ -166,9 +181,14 @@ h2 {
 }
 .about-copy { padding-top: 39px; }
 .about-copy p { margin-bottom: 20px; color: var(--muted); font-size: .97rem; line-height: 1.9; }
+.experience-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.experience-card { padding: 18px; border: 1px solid var(--line); background: #151612; }
+.experience-card .eyebrow { font-size: .58rem; }
+.experience-card h3 { margin: 12px 0 7px; font-size: 1rem; line-height: 1.45; }
+.experience-card p { margin: 0; color: var(--muted); font-size: .8rem; }
 .work { padding-block: 78px 104px; }
 .work-intro { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 58px; }
-.work-note { max-width: 300px; margin-bottom: 5px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
+.work-note { max-width: 470px; margin-bottom: 5px; color: var(--muted); font-size: .88rem; line-height: 1.8; }
 .project-list { border-top: 1px solid var(--line); }
 .project-card { display: grid; grid-template-columns: 70px 1.3fr .7fr; gap: 35px; padding: 36px 0 39px; border-bottom: 1px solid var(--line); }
 .project-number { padding-top: 7px; color: var(--accent); font: .72rem var(--mono); }
@@ -242,6 +262,7 @@ h2 {
   .hero { min-height: auto; grid-template-columns: 1fr .65fr; gap: 10px; padding-block: 80px; }
   .hero-aside { min-height: 300px; }
   .about { gap: 35px; }
+  .experience-list { grid-template-columns: 1fr; }
   .project-card { grid-template-columns: 38px 1fr; }
   .project-contributions { grid-column: 2; }
   .contact { gap: 50px; }
@@ -257,7 +278,7 @@ h2 {
   .hero-aside { min-height: 220px; margin-top: 5px; }
   .hero-aside::before { width: 220px; }
   .orbit { width: 210px; }
-  .monogram { font-size: 8rem; }
+  .portrait-frame { width: 190px; height: 240px; }
   .focus-card { width: 145px; right: 6%; bottom: 5%; padding: 13px; }
   .focus-card p { margin: 11px 0; font-size: 1rem; }
   .hero-coordinate { bottom: 5%; font-size: .5rem; }

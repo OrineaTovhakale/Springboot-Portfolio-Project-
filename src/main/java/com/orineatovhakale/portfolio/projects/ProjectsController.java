@@ -22,6 +22,38 @@ public class ProjectsController {
                             "Developed and maintained the SEO setup"
                     ),
                     "https://palekoholdings.co.za"
+            ),
+            new ProjectResponse(
+                    "CodeTribe Hotel Management System",
+                    "A team-built hotel management application featuring a dedicated hotel details experience.",
+                    "Team project",
+                    List.of(),
+                    List.of("Hotel details and management-focused user experience"),
+                    "https://jose-ido.github.io/Mlab_Hotel_Team_Delta/?/hotel-details"
+            ),
+            new ProjectResponse(
+                    "Official Scottyuzi E-Commerce Website",
+                    "The official Scottyuzi online storefront, bringing the brand and its products together in one shopping experience.",
+                    "E-commerce website",
+                    List.of(),
+                    List.of("Online storefront for the Scottyuzi brand"),
+                    "https://www.scottyuzi.com"
+            ),
+            new ProjectResponse(
+                    "Links Vault Web App",
+                    "A web app for gathering and organizing useful links in one convenient place.",
+                    "Web application",
+                    List.of(),
+                    List.of("Centralized link-organizing experience"),
+                    "https://links-vault.netlify.app"
+            ),
+            new ProjectResponse(
+                    "Lift Media Solutions Portfolio",
+                    "The Lift Media Solutions portfolio website, presenting the startup and its digital work.",
+                    "Company portfolio",
+                    List.of(),
+                    List.of("Digital presence for Lift Media Solutions"),
+                    "https://lift-media-portfolio.vercel.app"
             )
     );
 

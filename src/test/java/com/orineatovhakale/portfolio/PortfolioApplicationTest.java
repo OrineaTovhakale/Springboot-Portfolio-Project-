@@ -91,13 +91,22 @@ class PortfolioApplicationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/json"))
                 .andExpect(jsonPath("$").isArray())
-                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$.length()").value(5))
                 .andExpect(jsonPath("$[0].name").value("Paleko Holdings"))
                 .andExpect(jsonPath("$[0].role").value("Software Developer"))
                 .andExpect(jsonPath("$[0].technologies[0]").value("React"))
                 .andExpect(jsonPath("$[0].technologies[1]").value("Node.js"))
                 .andExpect(jsonPath("$[0].contributions.length()").value(3))
-                .andExpect(jsonPath("$[0].liveUrl").value("https://palekoholdings.co.za"));
+                .andExpect(jsonPath("$[0].liveUrl").value("https://palekoholdings.co.za"))
+                .andExpect(jsonPath("$[1].name").value("CodeTribe Hotel Management System"))
+                .andExpect(jsonPath("$[1].liveUrl")
+                        .value("https://jose-ido.github.io/Mlab_Hotel_Team_Delta/?/hotel-details"))
+                .andExpect(jsonPath("$[2].name").value("Official Scottyuzi E-Commerce Website"))
+                .andExpect(jsonPath("$[2].liveUrl").value("https://www.scottyuzi.com"))
+                .andExpect(jsonPath("$[3].name").value("Links Vault Web App"))
+                .andExpect(jsonPath("$[3].liveUrl").value("https://links-vault.netlify.app"))
+                .andExpect(jsonPath("$[4].name").value("Lift Media Solutions Portfolio"))
+                .andExpect(jsonPath("$[4].liveUrl").value("https://lift-media-portfolio.vercel.app"));
     }
 
     @Test
