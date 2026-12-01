@@ -4,6 +4,16 @@
     <a href="#about">About</a>
     <a href="#work">Work</a>
     <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    <button
+      class="theme-toggle"
+      type="button"
+      [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' theme'"
+      [attr.aria-pressed]="theme() === 'light'"
+      (click)="toggleTheme()"
+    >
+      <span aria-hidden="true">{{ theme() === 'dark' ? '☼' : '☾' }}</span>
+      {{ theme() === 'dark' ? 'Light' : 'Dark' }}
+    </button>
   </nav>
 </header>
 
@@ -76,7 +86,7 @@
         </article>
         <article class="experience-card">
           <span class="eyebrow">ENTREPRENEURSHIP</span>
-          <h3>Co-Founder, Co-Owner &amp; Lead Developer</h3>
+          <h3>Co-Founder &amp; Lead Developer</h3>
           <p>Lift Media Solutions</p>
         </article>
       </div>
@@ -92,9 +102,9 @@
       </div>
       <p class="work-note">
         I use AI tools like Claude and ChatGPT from OpenAI to explore ideas, compare approaches, refine content and work through
-        code thoughtfully. I build with tools and frameworks including React, Node.js and TypeScript, and use backend-as-a-service
-        platforms with PostgreSQL to support the data needs of individual projects. The goal is always practical, polished work
-        shaped by good engineering decisions.
+        code thoughtfully. I build with tools and frameworks including React, Angular, Node.js and TypeScript, and use Supabase
+        as a backend-as-a-service with PostgreSQL to support each project’s data needs. The goal is always practical, polished
+        work shaped by good engineering decisions.
       </p>
     </div>
 

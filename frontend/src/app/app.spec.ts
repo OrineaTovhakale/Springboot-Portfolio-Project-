@@ -7,6 +7,8 @@ describe('App', () => {
   let httpTesting: HttpTestingController;
 
   beforeEach(async () => {
+    window.localStorage.removeItem('portfolio-theme');
+    document.documentElement.removeAttribute('data-theme');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -44,10 +46,38 @@ describe('App', () => {
     expect(element.textContent).toContain('Second paragraph.');
     expect(element.textContent).toContain('CodeTribe Hotel Management System');
     expect(element.textContent).toContain('Data Science Intern');
-    expect(element.textContent).toContain('Co-Founder, Co-Owner & Lead Developer');
-    expect(element.textContent).toContain('Claude and ChatGPT from OpenAI');
+    expect(element.textContent).toContain('Co-Founder & Lead Developer');
+    expect(element.textContent).not.toContain('Co-Owner');
+    expect(element.textContent).toContain('React, Angular, Node.js and TypeScript');
+    expect(element.textContent).toContain('Supabase');
     expect(element.querySelector('.hero-name')?.textContent).toContain('Orinea Tovhakale');
     expect(element.querySelector('.portrait-frame img')?.getAttribute('src')).toBe('assets/portfolio_image.jpg');
+  });
+
+  it('toggles and persists the light theme accessibly', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    httpTesting.expectOne('/api/profile').flush({
+      name: 'Orinea Tovhakale',
+      title: 'Software Developer / Data Scientist',
+      tagline: 'Building Technology. Understanding Data. Creating Impact.',
+      biography: 'First paragraph.',
+    });
+    httpTesting.expectOne('/api/projects').flush([]);
+    fixture.detectChanges();
+
+    const toggle = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.theme-toggle')!;
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to light theme');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(document.documentElement.dataset['theme']).toBe('light');
+    expect(window.localStorage.getItem('portfolio-theme')).toBe('light');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggle.getAttribute('aria-label')).toBe('Switch to dark theme');
   });
 
   it('submits a valid contact message to the API', () => {

@@ -18,6 +18,7 @@ export class App implements OnInit {
   protected readonly loading = signal(true);
   protected readonly loadError = signal('');
   protected readonly contactState = signal<'idle' | 'sending' | 'success' | 'error'>('idle');
+  protected readonly theme = signal<'dark' | 'light'>('dark');
   protected readonly toast = signal<{ kind: 'success' | 'error'; message: string } | null>(null);
   protected readonly biographyParagraphs = computed(() =>
     this.profile()?.biography.split(/\n\s*\n/).filter(Boolean) ?? [],
@@ -29,7 +30,22 @@ export class App implements OnInit {
   });
 
   ngOnInit(): void {
+    const savedTheme = window.localStorage.getItem('portfolio-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      this.theme.set(savedTheme);
+    }
+    this.applyTheme();
     this.loadPortfolio();
+  }
+
+  protected toggleTheme(): void {
+    this.theme.update((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark');
+    window.localStorage.setItem('portfolio-theme', this.theme());
+    this.applyTheme();
+  }
+
+  private applyTheme(): void {
+    document.documentElement.dataset['theme'] = this.theme();
   }
 
   protected loadPortfolio(): void {
