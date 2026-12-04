@@ -78,13 +78,63 @@ describe('App', () => {
     expect(toggle.getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('shows an explicit message when the about endpoint is unavailable', async () => {
+  it('renders education, experience, technologies, and the four story images', async () => {
     const fixture = TestBed.createComponent(AboutComponent);
     fixture.detectChanges();
-    httpTesting.expectOne('/api/about').flush({}, { status: 404, statusText: 'Not Found' });
+    httpTesting.expectOne('/api/about').flush({
+      summary: 'A software developer building useful products.',
+      education: [
+        {
+          institution: 'Tshwane University of Technology',
+          qualification: 'Computer Science',
+          period: 'March 2021 – July 2025 (Graduated)',
+          highlights: ['Top Academic Achievement: Object-Oriented Programming'],
+          coursework: ['Database programming with Oracle, SQL, and PL/SQL'],
+        },
+        {
+          institution: 'The Kings School',
+          qualification: 'National Senior Certificate (Bachelor’s pass)',
+          period: 'January 2015 – December 2020',
+          highlights: ['Served as Head Boy'],
+          coursework: [],
+        },
+      ],
+      experience: [
+        {
+          title: 'Junior Software Developer',
+          organisation: 'TechnoByteSolutions — Student Industry Project',
+          period: 'March 2025 – June 2025',
+          location: 'Pretoria, GP',
+          description: 'Built Team Sync.',
+          highlights: ['Added secure chat attachments'],
+        },
+        {
+          title: 'Junior Software Engineer',
+          organisation: 'Job Connect — Student Project',
+          period: 'January 2025 – June 2025',
+          location: 'Pretoria, GP',
+          description: 'Built a cross-platform app.',
+          highlights: ['Developed FastAPI REST endpoints'],
+        },
+      ],
+      languages: ['Python', 'Java'],
+      tools: ['Spring Boot', 'React', 'ChatGPT'],
+    });
     fixture.detectChanges();
 
-    expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent)
-      .toContain('About details could not be loaded');
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('Tshwane University of Technology');
+    expect(element.textContent).toContain('Database programming with Oracle, SQL, and PL/SQL');
+    expect(element.textContent).toContain('The Kings School');
+    expect(element.textContent).toContain('TechnoByteSolutions');
+    expect(element.textContent).toContain('Job Connect');
+    expect(element.textContent).toContain('Spring Boot');
+    expect(element.textContent).toContain('Python');
+    expect(element.querySelectorAll('.story-card').length).toBe(4);
+    expect(
+      Array.from(element.querySelectorAll('.story-image img')).map((image) =>
+        image.getAttribute('src'),
+      ),
+    ).toEqual(['assets/about.jpg', 'assets/about2.jpg', 'assets/about3.jpg', 'assets/about4.jpg']);
   });
 });

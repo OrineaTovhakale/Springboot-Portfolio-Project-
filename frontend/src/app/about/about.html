@@ -8,7 +8,7 @@
 </section>
 
 @if (loading()) {
-  <p class="content-note section-shell">Loading details…</p>
+  <p class="content-note section-shell" role="status">Loading my story…</p>
 }
 
 @if (loadError()) {
@@ -19,48 +19,66 @@
 }
 
 @if (about(); as data) {
-  <div class="section-rule"><span>01</span><span>EDUCATION</span></div>
-  <section class="section-shell education">
-    <div class="education-list">
-      @for (item of data.education; track item.institution) {
-        <article class="education-card">
-          <span class="period">{{ item.period }}</span>
-          <h3>{{ item.qualification }}</h3>
-          <p class="org">{{ item.institution }}</p>
-          @if (item.details) {
-            <p class="details">{{ item.details }}</p>
+  <div class="section-rule"><span>01</span><span>THE STORY SO FAR</span></div>
+  <section class="story-list section-shell" aria-label="Education and experience">
+    @for (story of storySections(); track story.title; let index = $index) {
+      <article #storyCard class="story-card" [class.story-reverse]="index % 2 === 1">
+        <div class="story-image">
+          <img [src]="story.image" [alt]="story.imageAlt" loading="lazy" />
+          <span class="story-image-index">0{{ index + 1 }} / 04</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">{{ story.kind }}</p>
+          <span class="story-period">{{ story.period }}</span>
+          <h2>{{ story.title }}</h2>
+          <p class="story-organisation">{{ story.organisation }}</p>
+          @if (story.location) {
+            <p class="story-location">{{ story.location }}</p>
           }
-        </article>
-      }
-    </div>
+          @if (story.description) {
+            <p class="story-description">{{ story.description }}</p>
+          }
+          @if (story.highlights.length) {
+            <ul class="story-points">
+              @for (highlight of story.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          }
+          @if (story.coursework?.length) {
+            <div class="coursework">
+              <h3>Relevant coursework</h3>
+              <ul class="story-points">
+                @for (course of story.coursework; track course) {
+                  <li>{{ course }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </article>
+    }
   </section>
 
-  <div class="section-rule"><span>02</span><span>TIMELINE</span></div>
-  <section class="section-shell timeline">
-    <div class="timeline-track">
-      @for (item of data.timeline; track item.title + item.year) {
-        <article class="timeline-item" [attr.data-type]="item.type">
-          <div class="timeline-marker"></div>
-          <div class="timeline-content">
-            <span class="year">{{ item.year }}</span>
-            <h3>{{ item.title }}</h3>
-            <p class="org">{{ item.organisation }}</p>
-            <p class="desc">{{ item.description }}</p>
-          </div>
-        </article>
-      }
+  <div class="section-rule"><span>02</span><span>TOOLS OF THE TRADE</span></div>
+  <section class="technologies section-shell">
+    <div class="technology-heading">
+      <p class="eyebrow">LANGUAGES &amp; SKILLS</p>
+      <h2>How I build.</h2>
+      <ul class="technology-list">
+        @for (language of data.languages; track language) {
+          <li>{{ language }}</li>
+        }
+      </ul>
     </div>
-  </section>
-
-  <div class="section-rule"><span>03</span><span>SOFT SKILLS</span></div>
-  <section class="section-shell soft-skills">
-    <div class="skills-grid">
-      @for (skill of data.softSkills; track skill.name) {
-        <article class="skill-card">
-          <h3>{{ skill.name }}</h3>
-          <p>{{ skill.description }}</p>
-        </article>
-      }
+    <div class="technology-heading">
+      <p class="eyebrow">TECHNOLOGIES &amp; TOOLS</p>
+      <h2>What I work with.</h2>
+      <ul class="technology-list">
+        @for (tool of data.tools; track tool) {
+          <li>{{ tool }}</li>
+        }
+      </ul>
     </div>
   </section>
 }
@@ -68,5 +86,7 @@
 <section class="section-shell about-cta">
   <h2>Want to work together?</h2>
   <p>I’m always open to thoughtful conversations and interesting problems.</p>
-  <a href="/#contact" class="button button-primary">Get in touch <span aria-hidden="true">↗</span></a>
+  <a href="/#contact" class="button button-primary"
+    >Get in touch <span aria-hidden="true">↗</span></a
+  >
 </section>

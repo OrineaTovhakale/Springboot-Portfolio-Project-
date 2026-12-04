@@ -86,6 +86,39 @@ class PortfolioApplicationTest {
     }
 
     @Test
+    void aboutEndpointReturnsEducationExperienceAndTechnologies() throws Exception {
+        mockMvc.perform(get("/api/about"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("application/json"))
+                .andExpect(jsonPath("$.summary").value(
+                        org.hamcrest.Matchers.containsString("software developer")
+                ))
+                .andExpect(jsonPath("$.education.length()").value(2))
+                .andExpect(jsonPath("$.education[0].institution")
+                        .value("Tshwane University of Technology"))
+                .andExpect(jsonPath("$.education[0].qualification").value("Computer Science"))
+                .andExpect(jsonPath("$.education[0].coursework.length()").value(7))
+                .andExpect(jsonPath("$.education[0].highlights[0]")
+                        .value("Top Academic Achievement: Object-Oriented Programming"))
+                .andExpect(jsonPath("$.education[1].institution").value("The Kings School"))
+                .andExpect(jsonPath("$.education[1].highlights[0]")
+                        .value("Matriculated with a Bachelor’s pass"))
+                .andExpect(jsonPath("$.experience.length()").value(2))
+                .andExpect(jsonPath("$.experience[0].organisation")
+                        .value("TechnoByteSolutions — Student Industry Project"))
+                .andExpect(jsonPath("$.experience[0].highlights.length()").value(3))
+                .andExpect(jsonPath("$.experience[1].organisation")
+                        .value("Job Connect — Student Project"))
+                .andExpect(jsonPath("$.languages").isArray())
+                .andExpect(jsonPath("$.languages").value(
+                        org.hamcrest.Matchers.hasItems("Python", "Java", "TypeScript", "FastAPI")
+                ))
+                .andExpect(jsonPath("$.tools").value(
+                        org.hamcrest.Matchers.hasItems("Spring Boot", "Angular", "PostgreSQL", "ChatGPT")
+                ));
+    }
+
+    @Test
     void projectsEndpointReturnsPalekoHoldingsProject() throws Exception {
         mockMvc.perform(get("/api/projects"))
                 .andExpect(status().isOk())

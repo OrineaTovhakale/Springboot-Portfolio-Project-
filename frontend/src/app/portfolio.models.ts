@@ -16,31 +16,29 @@ export interface Project {
   thumbnailUrl?: string;
 }
 
-export interface EducationItem {
+export interface AboutEducation {
   institution: string;
   qualification: string;
   period: string;
-  details?: string;
+  highlights: string[];
+  coursework: string[];
 }
 
-export interface TimelineItem {
-  year: string;
+export interface AboutExperience {
   title: string;
   organisation: string;
+  period: string;
+  location: string;
   description: string;
-  type: 'work' | 'education' | 'milestone';
-}
-
-export interface SoftSkill {
-  name: string;
-  description: string;
+  highlights: string[];
 }
 
 export interface AboutContent {
-  education: EducationItem[];
-  timeline: TimelineItem[];
-  softSkills: SoftSkill[];
   summary: string;
+  education: AboutEducation[];
+  experience: AboutExperience[];
+  languages: string[];
+  tools: string[];
 }
 
 export interface ContactMessage {
