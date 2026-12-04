@@ -17,6 +17,12 @@ Angular CLI is configured to build and serve the app with Webpack.
 Open `http://localhost:4200`. The Angular development server proxies `/api`
 requests to the backend using `proxy.conf.json`.
 
+## Deploy to Vercel
+
+Import the repository into Vercel and set the project Root Directory to
+`frontend`. Vercel uses `vercel.json` to build the Angular app, route client
+paths to `index.html`, and forward `/api/*` requests to the Render API.
+
 ## Build and test
 
 ```sh

@@ -4,10 +4,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailSendException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ContactEmailService {
+@Profile("!render")
+public class ContactEmailService implements ContactEmailSender {
 
     private final JavaMailSender mailSender;
     private final String senderAddress;
@@ -26,6 +28,7 @@ public class ContactEmailService {
         this.smtpConfigured = !senderAddress.isBlank() && !senderPassword.isBlank();
     }
 
+    @Override
     public void sendContactEmails(ContactRequest request) {
         if (!smtpConfigured) {
             throw new MailSendException("Gmail SMTP is not configured. Set MAIL_USERNAME and MAIL_PASSWORD.");

@@ -7,9 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ContactService {
 
     private final ContactMessageRepository repository;
-    private final ContactEmailService emailService;
+    private final ContactEmailSender emailService;
 
-    public ContactService(ContactMessageRepository repository, ContactEmailService emailService) {
+    public ContactService(ContactMessageRepository repository, ContactEmailSender emailService) {
         this.repository = repository;
         this.emailService = emailService;
     }

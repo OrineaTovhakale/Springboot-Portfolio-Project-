@@ -101,6 +101,14 @@ describe('App', () => {
       ],
       experience: [
         {
+          title: 'Software Developer / Java Backend Developer',
+          organisation: 'Geeks4Learning',
+          period: 'April 2026 – Present',
+          location: '',
+          description: 'Building Java backend services.',
+          highlights: ['Used Apache Kafka for event-driven communication'],
+        },
+        {
           title: 'Junior Software Developer',
           organisation: 'TechnoByteSolutions — Student Industry Project',
           period: 'March 2025 – June 2025',
@@ -126,15 +134,24 @@ describe('App', () => {
     expect(element.textContent).toContain('Tshwane University of Technology');
     expect(element.textContent).toContain('Database programming with Oracle, SQL, and PL/SQL');
     expect(element.textContent).toContain('The Kings School');
+    expect(element.textContent).toContain('Geeks4Learning');
+    expect(element.textContent).toContain('April 2026 – Present');
+    expect(element.textContent).toContain('event-driven communication');
     expect(element.textContent).toContain('TechnoByteSolutions');
     expect(element.textContent).toContain('Job Connect');
     expect(element.textContent).toContain('Spring Boot');
     expect(element.textContent).toContain('Python');
-    expect(element.querySelectorAll('.story-card').length).toBe(4);
+    expect(element.querySelectorAll('.story-card').length).toBe(5);
     expect(
       Array.from(element.querySelectorAll('.story-image img')).map((image) =>
         image.getAttribute('src'),
       ),
-    ).toEqual(['assets/about.jpg', 'assets/about2.jpg', 'assets/about3.jpg', 'assets/about4.jpg']);
+    ).toEqual([
+      'assets/about3.jpg',
+      'assets/about.jpg',
+      'assets/about4.jpg',
+      'assets/about2.jpg',
+      'assets/about3.jpg',
+    ]);
   });
 });

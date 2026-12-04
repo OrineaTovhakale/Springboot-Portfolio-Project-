@@ -73,15 +73,21 @@ export class AboutComponent implements OnInit, AfterViewInit {
   }
 
   private buildStorySections(data: AboutContent): StorySection[] {
-    const educationSections = data.education.map((item, index) => this.educationStory(item, index));
-    const experienceSections = data.experience.map((item, index) =>
-      this.experienceStory(item, index),
-    );
-    return [...educationSections, ...experienceSections];
+    const educationSections = data.education.map((item) => this.educationStory(item));
+    const experienceSections = data.experience.map((item) => this.experienceStory(item));
+    const sections = [...educationSections, ...experienceSections];
+    const imageOrder = [
+      'assets/about3.jpg',
+      'assets/about.jpg',
+      'assets/about4.jpg',
+      'assets/about2.jpg',
+      'assets/about3.jpg',
+    ];
+    return sections.map((section, index) => ({ ...section, image: imageOrder[index] }));
   }
 
-  private educationStory(item: AboutEducation, index: number): StorySection {
-    const isUniversity = index === 0;
+  private educationStory(item: AboutEducation): StorySection {
+    const isUniversity = item.institution === 'Tshwane University of Technology';
     return {
       kind: isUniversity ? 'THE FOUNDATION' : 'THE BEGINNING',
       title: item.qualification,
@@ -89,21 +95,24 @@ export class AboutComponent implements OnInit, AfterViewInit {
       period: item.period,
       highlights: item.highlights,
       coursework: item.coursework,
-      image: `assets/about${index === 0 ? '' : index + 1}.jpg`,
+      image: '',
       imageAlt: `${item.institution} — a moment from my education`,
     };
   }
 
-  private experienceStory(item: AboutExperience, index: number): StorySection {
+  private experienceStory(item: AboutExperience): StorySection {
     return {
-      kind: index === 0 ? 'BUILDING TOGETHER' : 'MAKING CONNECTIONS',
+      kind:
+        item.organisation === 'Geeks4Learning'
+          ? 'BUILDING BACKEND SYSTEMS'
+          : 'MAKING CONNECTIONS',
       title: item.title,
       organisation: item.organisation,
       period: item.period,
       location: item.location,
       description: item.description,
       highlights: item.highlights,
-      image: `assets/about${index + 3}.jpg`,
+      image: '',
       imageAlt: `${item.organisation} — a moment from my work`,
     };
   }

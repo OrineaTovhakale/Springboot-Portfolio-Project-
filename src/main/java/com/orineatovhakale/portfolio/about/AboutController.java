@@ -47,6 +47,21 @@ public class AboutController {
                 ),
                 List.of(
                         new Experience(
+                                "Software Developer / Java Backend Developer",
+                                "Geeks4Learning",
+                                "April 2026 – Present",
+                                "",
+                                "Building modular Java services and backend applications with a focus on secure, event-driven systems.",
+                                List.of(
+                                        "Built Java microservices for a modular, scalable backend",
+                                        "Implemented Spring Security authentication and authorization",
+                                        "Used Apache Kafka for event-driven communication between services",
+                                        "Containerised applications with Docker for consistent deployment",
+                                        "Managed relational data using PostgreSQL",
+                                        "Used GitHub for version control and collaboration"
+                                )
+                        ),
+                        new Experience(
                                 "Junior Software Developer",
                                 "TechnoByteSolutions — Student Industry Project",
                                 "March 2025 – June 2025",
@@ -77,7 +92,7 @@ public class AboutController {
                 ),
                 List.of(
                         "React", "Next.js", "Angular", "Node.js", "Spring Boot",
-                        "Spring Security", "REST APIs", "PostgreSQL", "MySQL", "Oracle", "Docker",
+                        "Spring Security", "Microservices", "REST APIs", "PostgreSQL", "MySQL", "Oracle", "Docker",
                         "Kubernetes", "Apache Kafka", "Supabase", "Cloudflare R2", "PayFast",
                         "Tailwind CSS", "Vite", "Expo", "React Router", "PHP", "Bootstrap", "JSP",
                         "Servlets", "EJB", "JPA", "PL/SQL", "Postman", "Git", "GitHub", "EmailJS",
