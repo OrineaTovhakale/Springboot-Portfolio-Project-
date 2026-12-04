@@ -1,0 +1,72 @@
+<section class="about-hero section-shell">
+  <p class="eyebrow">MORE ABOUT ME</p>
+  <h1>The longer version.</h1>
+  @if (about(); as data) {
+    <p class="about-lead">{{ data.summary }}</p>
+  }
+  <a routerLink="/" class="button button-quiet">← Back to home</a>
+</section>
+
+@if (loading()) {
+  <p class="content-note section-shell">Loading details…</p>
+}
+
+@if (loadError()) {
+  <div class="content-error section-shell" role="alert">
+    <p>{{ loadError() }}</p>
+    <button class="text-button" type="button" (click)="loadAbout()">Try again</button>
+  </div>
+}
+
+@if (about(); as data) {
+  <div class="section-rule"><span>01</span><span>EDUCATION</span></div>
+  <section class="section-shell education">
+    <div class="education-list">
+      @for (item of data.education; track item.institution) {
+        <article class="education-card">
+          <span class="period">{{ item.period }}</span>
+          <h3>{{ item.qualification }}</h3>
+          <p class="org">{{ item.institution }}</p>
+          @if (item.details) {
+            <p class="details">{{ item.details }}</p>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <div class="section-rule"><span>02</span><span>TIMELINE</span></div>
+  <section class="section-shell timeline">
+    <div class="timeline-track">
+      @for (item of data.timeline; track item.title + item.year) {
+        <article class="timeline-item" [attr.data-type]="item.type">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="year">{{ item.year }}</span>
+            <h3>{{ item.title }}</h3>
+            <p class="org">{{ item.organisation }}</p>
+            <p class="desc">{{ item.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <div class="section-rule"><span>03</span><span>SOFT SKILLS</span></div>
+  <section class="section-shell soft-skills">
+    <div class="skills-grid">
+      @for (skill of data.softSkills; track skill.name) {
+        <article class="skill-card">
+          <h3>{{ skill.name }}</h3>
+          <p>{{ skill.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+}
+
+<section class="section-shell about-cta">
+  <h2>Want to work together?</h2>
+  <p>I’m always open to thoughtful conversations and interesting problems.</p>
+  <a href="/#contact" class="button button-primary">Get in touch <span aria-hidden="true">↗</span></a>
+</section>

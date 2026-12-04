@@ -1,0 +1,195 @@
+<section class="hero section-shell" id="home">
+  <div class="hero-copy">
+    <p class="hero-name">{{ profile()?.name ?? 'Orinea Tovhakale' }}</p>
+    <p class="eyebrow">
+      <span class="status-dot" aria-hidden="true"></span>
+      {{ profile()?.title ?? 'SOFTWARE DEVELOPMENT · DATA SCIENCE' }}
+    </p>
+    <h1>Building with purpose.<br /><span>Thinking in data.</span></h1>
+
+    @if (loading()) {
+      <p class="content-note" role="status">Loading portfolio…</p>
+    }
+
+    @if (loadError()) {
+      <div class="content-error" role="alert">
+        <p>{{ loadError() }}</p>
+        <button class="text-button" type="button" (click)="loadPortfolio()">
+          Try again <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    }
+
+    @if (profile(); as currentProfile) {
+      <p class="hero-tagline">{{ currentProfile.tagline }}</p>
+      <p class="hero-summary">{{ biographyParagraphs()[0] }}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+        <a class="button button-quiet" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" routerLink="/about">More about me <span aria-hidden="true">→</span></a>
+      </div>
+    }
+  </div>
+
+  <div class="hero-aside" aria-label="Portrait">
+    <span class="orbit orbit-one"></span>
+    <span class="orbit orbit-two"></span>
+    <div class="portrait-frame">
+      <img
+        src="assets/portfolio_image.jpg"
+        alt="Orinea Tovhakale smiling in graduation regalia"
+      />
+    </div>
+    <div class="focus-card">
+      <span class="focus-index">01 / FOCUS</span>
+      <p>Software<br />&amp; data</p>
+      <span class="focus-line"></span>
+    </div>
+    <span class="hero-coordinate">SOUTH AFRICA · 2026</span>
+  </div>
+</section>
+
+<div class="section-rule"><span>01</span><span>THE PERSON BEHIND THE WORK</span></div>
+<section class="about section-shell" id="about">
+  <div class="section-heading">
+    <p class="eyebrow">A LITTLE ABOUT ME</p>
+    <h2>Curiosity is where<br />good work begins.</h2>
+  </div>
+  <div class="about-copy">
+    @if (loading()) {
+      <p class="content-note">Loading my story…</p>
+    }
+    @for (paragraph of biographyParagraphs().slice(1); track paragraph) {
+      <p>{{ paragraph }}</p>
+    }
+    <div class="experience-list" aria-label="Current roles">
+      <article class="experience-card">
+        <span class="eyebrow">DATA SCIENCE</span>
+        <h3>Data Science Intern</h3>
+        <p>First National Bank (FNB)</p>
+      </article>
+      <article class="experience-card">
+        <span class="eyebrow">ENTREPRENEURSHIP</span>
+        <h3>Co-Founder &amp; Lead Developer</h3>
+        <p>Lift Media Solutions</p>
+      </article>
+    </div>
+    <p class="about-more">
+      <a routerLink="/about" class="text-button">
+        Full story, education &amp; skills <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<div class="section-rule"><span>02</span><span>SELECTED WORK</span></div>
+<section class="work section-shell" id="work">
+  <div class="work-intro">
+    <div>
+      <p class="eyebrow">A SELECTION OF WHAT I’VE BUILT</p>
+      <h2>Work that works<br />in the real world.</h2>
+    </div>
+    <p class="work-note">
+      I use AI tools like Claude and ChatGPT from OpenAI to explore ideas, compare approaches, refine content and work through
+      code thoughtfully. I build with tools and frameworks including React, Angular, Node.js and TypeScript, and use Supabase
+      as a backend-as-a-service with PostgreSQL to support each project’s data needs. The goal is always practical, polished
+      work shaped by good engineering decisions.
+    </p>
+  </div>
+
+  <div class="project-list">
+    @for (project of projects(); track project.name; let index = $index) {
+      <article class="project-card">
+        <div class="project-visual">
+          @if (project.thumbnailUrl) {
+            <img [src]="project.thumbnailUrl" [alt]="project.name + ' preview'" />
+          } @else {
+            <div class="project-fallback">
+              <span class="project-fallback-number">0{{ index + 1 }}</span>
+              <span class="project-fallback-name">{{ project.name }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="project-main">
+          <div class="project-title-row">
+            <h3>{{ project.name }}</h3>
+            <a
+              [href]="project.liveUrl"
+              target="_blank"
+              rel="noreferrer"
+              [attr.aria-label]="'Visit ' + project.name + ' website'"
+              >↗</a
+            >
+          </div>
+          <p class="project-description">{{ project.description }}</p>
+          <p class="project-role">{{ project.role }}</p>
+          <ul class="tag-list" aria-label="Technologies">
+            @for (technology of project.technologies; track technology) {
+              <li>{{ technology }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="project-contributions">
+          <span class="eyebrow">PROJECT HIGHLIGHTS</span>
+          <ul>
+            @for (contribution of project.contributions; track contribution) {
+              <li>{{ contribution }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    } @empty {
+      @if (!loading() && !loadError()) {
+        <p class="content-note">More projects are on the way.</p>
+      }
+    }
+  </div>
+</section>
+
+<div class="section-rule"><span>03</span><span>START A CONVERSATION</span></div>
+<section class="contact section-shell" id="contact">
+  <div class="contact-copy">
+    <p class="eyebrow">HAVE A GOOD ONE IN MIND?</p>
+    <h2>Let’s make<br />something matter.</h2>
+    <p>
+      I’m always open to thoughtful conversations, interesting problems, and opportunities to make a
+      positive impact.
+    </p>
+  </div>
+
+  <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()">
+    <label>
+      Your name
+      <input autocomplete="name" formControlName="name" maxlength="100" required />
+    </label>
+    <label>
+      Email address
+      <input autocomplete="email" formControlName="email" maxlength="254" required type="email" />
+    </label>
+    <label>
+      What’s on your mind?
+      <textarea formControlName="message" maxlength="5000" minlength="10" required rows="4"></textarea>
+    </label>
+    <div class="form-footer">
+      <button class="button button-primary" [disabled]="contactState() === 'sending'" type="submit">
+        {{ contactState() === 'sending' ? 'Sending…' : 'Send message' }}
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (toast(); as notification) {
+  <div
+    class="toast"
+    [class.toast-error]="notification.kind === 'error'"
+    [attr.role]="notification.kind === 'error' ? 'alert' : 'status'"
+    [attr.aria-live]="notification.kind === 'error' ? 'assertive' : 'polite'"
+    aria-atomic="true"
+  >
+    <p>{{ notification.message }}</p>
+    <button type="button" aria-label="Dismiss notification" (click)="dismissToast()">×</button>
+  </div>
+}
