@@ -1,6 +1,7 @@
 services:
   - type: web
     name: orinea-portfolio-api
+    branch: production
     runtime: docker
     plan: free
     region: frankfurt
