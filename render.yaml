@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: orinea-portfolio-api
+    branch: production
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DB_HOST
+        fromDatabase:
+          name: orinea-portfolio-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: orinea-portfolio-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: orinea-portfolio-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: orinea-portfolio-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: orinea-portfolio-db
+          property: password
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_SENDER_EMAIL
+        sync: false
+      - key: CONTACT_NOTIFICATION_RECIPIENT
+        sync: false
+
+databases:
+  - name: orinea-portfolio-db
+    plan: free
+    region: frankfurt
+    databaseName: portfolio
+    user: portfolio

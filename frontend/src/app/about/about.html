@@ -1,0 +1,92 @@
+<section class="about-hero section-shell">
+  <p class="eyebrow">MORE ABOUT ME</p>
+  <h1>The longer version.</h1>
+  @if (about(); as data) {
+    <p class="about-lead">{{ data.summary }}</p>
+  }
+  <a routerLink="/" class="button button-quiet">← Back to home</a>
+</section>
+
+@if (loading()) {
+  <p class="content-note section-shell" role="status">Loading my story…</p>
+}
+
+@if (loadError()) {
+  <div class="content-error section-shell" role="alert">
+    <p>{{ loadError() }}</p>
+    <button class="text-button" type="button" (click)="loadAbout()">Try again</button>
+  </div>
+}
+
+@if (about(); as data) {
+  <div class="section-rule"><span>01</span><span>THE STORY SO FAR</span></div>
+  <section class="story-list section-shell" aria-label="Education and experience">
+    @for (story of storySections(); track story.title; let index = $index) {
+      <article #storyCard class="story-card" [class.story-reverse]="index % 2 === 1">
+        <div class="story-image">
+          <img [src]="story.image" [alt]="story.imageAlt" loading="lazy" />
+          <span class="story-image-index">0{{ index + 1 }} / 05</span>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">{{ story.kind }}</p>
+          <span class="story-period">{{ story.period }}</span>
+          <h2>{{ story.title }}</h2>
+          <p class="story-organisation">{{ story.organisation }}</p>
+          @if (story.location) {
+            <p class="story-location">{{ story.location }}</p>
+          }
+          @if (story.description) {
+            <p class="story-description">{{ story.description }}</p>
+          }
+          @if (story.highlights.length) {
+            <ul class="story-points">
+              @for (highlight of story.highlights; track highlight) {
+                <li>{{ highlight }}</li>
+              }
+            </ul>
+          }
+          @if (story.coursework?.length) {
+            <div class="coursework">
+              <h3>Relevant coursework</h3>
+              <ul class="story-points">
+                @for (course of story.coursework; track course) {
+                  <li>{{ course }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </section>
+
+  <div class="section-rule"><span>02</span><span>TOOLS OF THE TRADE</span></div>
+  <section class="technologies section-shell">
+    <div class="technology-heading">
+      <p class="eyebrow">LANGUAGES &amp; SKILLS</p>
+      <h2>How I build.</h2>
+      <ul class="technology-list">
+        @for (language of data.languages; track language) {
+          <li>{{ language }}</li>
+        }
+      </ul>
+    </div>
+    <div class="technology-heading">
+      <p class="eyebrow">TECHNOLOGIES &amp; TOOLS</p>
+      <h2>What I work with.</h2>
+      <ul class="technology-list">
+        @for (tool of data.tools; track tool) {
+          <li>{{ tool }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<section class="section-shell about-cta">
+  <h2>Want to work together?</h2>
+  <p>I’m always open to thoughtful conversations and interesting problems.</p>
+  <a href="/#contact" class="button button-primary"
+    >Get in touch <span aria-hidden="true">↗</span></a
+  >
+</section>

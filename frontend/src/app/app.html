@@ -1,0 +1,75 @@
+<header class="site-header">
+  <a class="wordmark" routerLink="/" aria-label="Orinea Tovhakale home" (click)="closeMobileNav()">
+    OT<span>.</span>
+  </a>
+
+  <button
+    class="mobile-nav-toggle"
+    type="button"
+    [attr.aria-expanded]="mobileNavOpen()"
+    aria-controls="main-nav"
+    aria-label="Toggle navigation"
+    (click)="toggleMobileNav()"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    id="main-nav"
+    class="main-nav"
+    [class.is-open]="mobileNavOpen()"
+    aria-label="Main navigation"
+  >
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeMobileNav()"
+      >Home</a
+    >
+    <a routerLink="/about" routerLinkActive="active" (click)="closeMobileNav()">About</a>
+    <a href="/#work" (click)="closeMobileNav()">Work</a>
+    <a class="nav-contact" href="/#contact" (click)="closeMobileNav()"
+      >Contact <span aria-hidden="true">↗</span></a
+    >
+    <button
+      class="theme-toggle"
+      type="button"
+      [attr.aria-label]="'Switch to ' + (theme() === 'dark' ? 'light' : 'dark') + ' theme'"
+      [attr.aria-pressed]="theme() === 'light'"
+      (click)="toggleTheme()"
+    >
+      <span aria-hidden="true">{{ theme() === 'dark' ? '☼' : '☾' }}</span>
+      {{ theme() === 'dark' ? 'Light' : 'Dark' }}
+    </button>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <a class="wordmark" routerLink="/">OT<span>.</span></a>
+  <p>Building technology. Understanding data. Creating impact.</p>
+  <nav class="social-links" aria-label="Social media">
+    <a href="https://www.instagram.com/oriinea/" target="_blank" rel="noopener noreferrer"
+      >Instagram <span aria-hidden="true">↗</span></a
+    >
+    <a href="https://www.tiktok.com/@oriinea" target="_blank" rel="noopener noreferrer"
+      >TikTok <span aria-hidden="true">↗</span></a
+    >
+    <a
+      href="https://www.linkedin.com/in/orinea-tovhakale-664821301/"
+      target="_blank"
+      rel="noopener noreferrer"
+      >LinkedIn <span aria-hidden="true">↗</span></a
+    >
+    <a href="https://github.com/OrineaTovhakale" target="_blank" rel="noopener noreferrer"
+      >GitHub <span aria-hidden="true">↗</span></a
+    >
+  </nav>
+  <a routerLink="/">Back to top ↑</a>
+</footer>

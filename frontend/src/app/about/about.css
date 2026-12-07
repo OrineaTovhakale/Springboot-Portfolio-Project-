@@ -1,0 +1,258 @@
+.about-hero {
+  padding-block: 80px 55px;
+}
+
+.about-hero .eyebrow {
+  margin-bottom: 18px;
+}
+
+.about-hero h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1.05;
+}
+
+.about-lead {
+  max-width: 680px;
+  margin-bottom: 32px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.story-list {
+  display: grid;
+  gap: clamp(76px, 12vw, 150px);
+  padding-block: 58px 100px;
+}
+
+.story-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 100px);
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.story-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-card.story-reverse .story-image {
+  order: 2;
+}
+
+.story-image {
+  min-height: 360px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.story-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+}
+
+.story-image-index {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--surface-raised);
+  font: 0.65rem var(--mono);
+}
+
+.story-copy {
+  padding-block: 20px;
+}
+
+.story-copy > .eyebrow {
+  margin-bottom: 23px;
+  color: var(--accent);
+}
+
+.story-period {
+  color: var(--muted);
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.story-copy h2,
+.technologies h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(1.8rem, 3.3vw, 2.8rem);
+  font-weight: 550;
+  letter-spacing: -0.06em;
+  line-height: 1.12;
+}
+
+.story-organisation {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.story-location {
+  margin: 6px 0 0;
+  color: var(--subtle);
+  font-size: 0.82rem;
+}
+
+.story-description {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.story-points {
+  display: grid;
+  gap: 12px;
+  margin: 21px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-points li {
+  position: relative;
+  padding-left: 17px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.75;
+}
+
+.story-points li::before {
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  content: '—';
+}
+
+.coursework {
+  margin-top: 25px;
+}
+
+.coursework h3 {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.technologies {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 48px;
+  padding-block: 58px 90px;
+}
+
+.technologies .eyebrow {
+  color: var(--accent);
+}
+
+.technology-heading {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.technology-heading h2 {
+  margin: 0 0 8px;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technology-list li {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 0.7rem var(--mono);
+}
+
+.about-cta {
+  padding-block: 40px 100px;
+  text-align: center;
+}
+
+.about-cta h2 {
+  margin-bottom: 12px;
+}
+
+.about-cta p {
+  max-width: 420px;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .story-card,
+  .technologies {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .story-card.story-reverse .story-image {
+    order: 0;
+  }
+
+  .story-image,
+  .story-image img {
+    min-height: 300px;
+  }
+
+  .story-copy {
+    padding: 0;
+  }
+
+  .technologies {
+    gap: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero {
+    padding-block: 56px 36px;
+  }
+
+  .story-list {
+    gap: 76px;
+    padding-block: 38px 70px;
+  }
+
+  .story-image,
+  .story-image img {
+    min-height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
