@@ -20,6 +20,16 @@ class RenderDataSourceConfigurationTest {
     }
 
     @Test
+    void defaultsToPostgresPortWhenConnectionStringOmitsIt() {
+        var connection = RenderDataSourceConfiguration.parseConnectionString(
+                "postgresql://user:password@db.example.com/portfolio?sslmode=require"
+        );
+
+        assertThat(connection.jdbcUrl())
+                .isEqualTo("jdbc:postgresql://db.example.com:5432/portfolio?sslmode=require");
+    }
+
+    @Test
     void rejectsPlaceholderTextWithAnActionableMessage() {
         assertThatThrownBy(() -> RenderDataSourceConfiguration.parseConnectionString(
                 "${DB_HOST}:${DB_PORT}/${DB_NAME}"

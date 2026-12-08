@@ -46,16 +46,17 @@ public class RenderDataSourceConfiguration {
         String rawUserInfo = uri.getRawUserInfo();
         String[] credentials = rawUserInfo == null ? new String[0] : rawUserInfo.split(":", 2);
         String databaseName = uri.getRawPath() == null ? "" : uri.getRawPath().replaceFirst("^/", "");
-        if (uri.getHost() == null || uri.getPort() < 1 || credentials.length != 2
+        int port = uri.getPort() == -1 ? 5432 : uri.getPort();
+        if (uri.getHost() == null || port < 1 || credentials.length != 2
                 || credentials[0].isBlank() || credentials[1].isBlank() || databaseName.isBlank()) {
             throw new IllegalArgumentException(
-                    "DATABASE_URL must include the database host, port, name, username, and password."
+                    "DATABASE_URL must include the database host, name, username, and password."
             );
         }
 
         String query = uri.getRawQuery() == null ? "" : "?" + uri.getRawQuery();
         return new DatabaseConnection(
-                "jdbc:postgresql://" + uri.getHost() + ":" + uri.getPort() + "/" + databaseName + query,
+                "jdbc:postgresql://" + uri.getHost() + ":" + port + "/" + databaseName + query,
                 decode(credentials[0]),
                 decode(credentials[1])
         );
