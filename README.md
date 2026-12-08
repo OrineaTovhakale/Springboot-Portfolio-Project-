@@ -65,11 +65,13 @@ The repository includes a Render Blueprint and a Vercel rewrite configuration:
    deploy the Angular app. The included `vercel.json` forwards `/api/*` to
    `https://orinea-portfolio-api.onrender.com`. The API-dependent parts will
    start working after the backend is deployed.
-2. In Render, create a new Blueprint from the `production` branch of this
-   repository and select `render.yaml`. The Blueprint creates a free web
-   service and PostgreSQL database. The backend service is explicitly pinned
-   to `production`; merge backend updates into that branch to deploy them.
-   Enter the Vercel site origin as `FRONTEND_ORIGIN`.
+2. In Render, create or sync a Blueprint from the `production` branch of this
+   repository and select
+   `render.yaml`. The Blueprint creates a free web service and PostgreSQL
+   database and links its internal PostgreSQL connection string as
+   `DATABASE_URL`. Enter the Vercel site origin as `FRONTEND_ORIGIN`. If you
+   created the web service manually, add `DATABASE_URL` using the internal
+   connection string from the database's Render Connect page.
 3. Configure `RESEND_API_KEY`, `CONTACT_SENDER_EMAIL`, and
    `CONTACT_NOTIFICATION_RECIPIENT` in Render. The sender address must belong
    to a domain verified with Resend. Do not use Gmail SMTP on Render's free
